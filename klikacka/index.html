@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>klikacka</title>
+  <style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-family: system-ui, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 2.5rem;
+  }
+
+  #clicker {
+    padding: 16px 40px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #764ba2;
+    background: #fff;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+
+  #clicker:hover {
+    transform: translateY(-2px);
+  }
+
+  #clicker:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  #counter {
+    margin: 0;
+    font-size: 5rem;
+  }
+
+  #note {
+    margin: 0;
+    font-size: 2rem;
+  }
+  </style>
+</head>
+<body>
+  <h1>klikacka</h1>
+  <button id="clicker">klikaj</button>
+  <h2 id="counter">0</h2>
+  <p id="note"></p>
+</body>
+<script>
+  const clicker = document.querySelector('#clicker');
+  const counter = document.querySelector('#counter');
+  const note = document.querySelector('#note');
+  let clicks = 0;
+  clicker.addEventListener('click', () => {
+    clicks++;
+    counter.textContent = clicks;
+    if(clicks >= 70) {
+      note.textContent = "Legenda";
+    } else if(clicks >= 40) {
+      note.textContent = "Raketa";
+    } else if(clicks >= 20) {
+      note.textContent = "Rychlik";
+    } else {
+      note.textContent = "Slimak";
+    }
+  });
+</script>
+</html>
