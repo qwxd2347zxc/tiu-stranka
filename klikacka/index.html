@@ -2,6 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>klikacka</title>
   <style>
   body {
@@ -44,6 +45,15 @@
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   }
 
+  #clicker:disabled {
+    color: #777;
+    background: #ddd;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+  }
+
+
   #counter {
     margin: 0;
     font-size: 5rem;
@@ -60,13 +70,31 @@
   <button id="clicker">klikaj</button>
   <h2 id="counter">0</h2>
   <p id="note"></p>
+  <p>Cas: <span id="time">10</span> s</p>
 </body>
 <script>
   const clicker = document.querySelector('#clicker');
   const counter = document.querySelector('#counter');
   const note = document.querySelector('#note');
+  const timeObj = document.querySelector('#time');
+  const LIMIT = 10;
   let clicks = 0;
+  let timerId = null;
+
+  function startTimer() {
+    let left = LIMIT;
+    timerId = setInterval(() => {
+      left--;
+      timeObj.textContent = left;
+      if(left <= 0) {
+        clearInterval(timerId);
+        clicker.disabled = true;
+      }
+    }, 1000);
+  }
+
   clicker.addEventListener('click', () => {
+    if(timerId === null) startTimer();
     clicks++;
     counter.textContent = clicks;
     if(clicks >= 70) {
