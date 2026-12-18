@@ -1,45 +1,74 @@
 <!DOCTYPE html>
 <html lang="sk">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalóg stránok</title>
   <style>
   body {
-    background-color: #6c1f56;
-    color: #ce9fff;
-    font-family: "Times New Roman", serif;
-    font-size: 14;
-    text-align: center;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px;
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
   }
-  h1 { color: #f0e2ff }
 
-  .txt-box {
-    border: 2px solid violet;
-    width: fit-content;
-    padding: 12px;
-    margin: 0 auto;
-    text-align: left;
+  h1 {
+    margin: 0;
+    font-size: 2.5rem;
+  }
+
+  h2 {
+    margin: 0;
+    font-weight: 400;
+  }
+
+  #catalog {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .page-link {
+    display: block;
+    padding: 16px 40px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #764ba2;
+    background: #fff;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+
+  .page-link:hover {
+    transform: translateY(-2px);
+  }
+
+  .page-link:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   }
   </style>
-  <title>Všetko o mačkách</title>
 </head>
 <body>
-  <h1>Mačky - naši chlpatí kamaráti</h1>
-  <p>Táto stránka je o mačkách. Mačky patria medzi najobľúbenejšie domáce zvieratá na svete. Sú šikovné a zvedavé.</p>
-  <p>Táto téma bola vybraná, pretože mačky sú pekné. Páči sa mi, ako sa hrajú, ako driemu na slnku a ako príjemne pradia, keď sú spokojné.</p>
-
-  <div class="txt-box">
-  <h2>Prečo sú mačky šikovné</h2>
-
-  <ul>
-    <li>Spia 12 až 16 hodín denne.</li>
-    <li>Vedia skvelo skákať a vždy dopadnú na labky.</li>
-    <li>Pradením vyjadrujú pokoj.</li>
-  </ul>
-
-  <p>Viac je na <a href="https://sk.wikipedia.org/wiki/Mačka_domáca">Wikipédii</a>.</p>
-  </div>
-  <img src="/cat.jpg" alt="Mačka" style="width: 300px; height: auto; margin: 5px auto">
-
+  <h1>Katalóg stránok</h1>
+  <h2>Vyber si stránku</h2>
+  <nav id="catalog">
+    <a class="page-link" href="klikacka/">Klikačka</a>
+    <a class="page-link" href="hadaj-cislo/">Hádaj číslo</a>
+    <a class="page-link" href="macky/">Mačky</a>
+  </nav>
 </body>
 </html>
-
